@@ -1,0 +1,245 @@
+:root {
+  --bg-parchment: #f6eedc;
+  --bg-card: #fffcf5;
+  --bg-warm: #f1e5cb;
+  --border-warm: #decba8;
+  --ink: #2e241b;
+  --ink-muted: #6e5c49;
+  --terracotta: #c44d34;
+  --forest: #346b4c;
+  --amber: #c97a16;
+  --gold: #e8b339;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at top center, #fbf5e6 0%, #f4ead4 60%, #ece0c6 100%);
+  color: var(--ink);
+  font-family: "Hiragino Maru Gothic ProN", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Yu Gothic", sans-serif;
+  min-height: 100vh;
+}
+
+.font-jp {
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+}
+
+.font-serif-jp {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "PingFang TC", Georgia, serif;
+}
+
+/* Warm Ghibli storybook cards */
+.ghibli-paper {
+  background: linear-gradient(180deg, #fdf8ec 0%, #f6edd8 100%);
+  color: var(--ink);
+  border: 1.5px solid var(--border-warm);
+}
+
+.ghibli-card {
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1.5px solid #e4d4b4;
+  box-shadow: 0 4px 16px rgba(84, 59, 31, 0.06);
+}
+
+.ghibli-shadow {
+  box-shadow: 0 10px 30px rgba(74, 51, 24, 0.1);
+}
+
+/* Living storybook scene animations */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1.0) translate(0%, 0%); }
+  50% { transform: scale(1.06) translate(-1%, -0.7%); }
+  100% { transform: scale(1.0) translate(0%, 0%); }
+}
+
+.animate-kenburns {
+  animation: kenBurnsSlow 20s ease-in-out infinite;
+}
+
+@keyframes floatMote {
+  0% { transform: translateY(0px) translateX(0px) scale(0.8); opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.7; }
+  100% { transform: translateY(-90px) translateX(26px) scale(1.15); opacity: 0; }
+}
+
+.sun-mote {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 248, 204, 0.95) 0%, rgba(255, 220, 130, 0) 70%);
+  pointer-events: none;
+  animation: floatMote var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes petalFall {
+  0% { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.92; }
+  85% { opacity: 0.85; }
+  100% { transform: translateY(115%) translateX(52px) rotate(260deg); opacity: 0; }
+}
+
+.petal {
+  position: absolute;
+  width: 11px;
+  height: 15px;
+  border-radius: 70% 30% 65% 35%;
+  background: linear-gradient(135deg, #ffd8e4 0%, #f59bb6 100%);
+  pointer-events: none;
+  animation: petalFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes fireflyGlow {
+  0%, 100% { transform: translate(0, 0) scale(0.7); opacity: 0.25; }
+  50% { transform: translate(16px, -20px) scale(1.25); opacity: 0.95; }
+}
+
+.firefly {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff8b8 0%, #f7d154 45%, rgba(247, 209, 84, 0) 75%);
+  box-shadow: 0 0 10px rgba(255, 232, 120, 0.85);
+  pointer-events: none;
+  animation: fireflyGlow var(--dur, 4.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Pitch accent line visualization */
+.pitch-wrap {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding-top: 8px;
+}
+
+.pitch-mora {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 5px 2px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.pitch-mora.high::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #d04832;
+  border-radius: 2px;
+}
+
+.pitch-mora.low::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: rgba(143, 118, 86, 0.42);
+  border-radius: 2px;
+}
+
+.pitch-mora.drop-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  width: 3px;
+  height: 11px;
+  background: #d04832;
+  border-radius: 2px;
+}
+
+/* Dual-track learned vs unlearned kana highlighting in Track B stories */
+.kana-known {
+  color: #241910;
+  font-weight: 800;
+  background: linear-gradient(transparent 72%, rgba(74, 154, 108, 0.24) 72%);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.kana-future {
+  color: #9e8c76;
+  font-weight: 500;
+}
+
+/* Tracing canvas */
+#trace-canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Red Hanko stamp */
+@keyframes stampPop {
+  0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+  65% { transform: scale(0.92) rotate(-7deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+
+.hanko-stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #c43728;
+  color: #c43728;
+  border-radius: 9999px;
+  background: rgba(255, 250, 245, 0.92);
+  box-shadow: inset 0 0 0 2px rgba(196, 55, 40, 0.22);
+  transform: rotate(-8deg);
+  animation: stampPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth fade-in */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeSlideUp 0.28s ease-out forwards;
+}
+
+/* Hide scrollbar neatly on horizontal tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Heatmap status colors */
+.heat-locked {
+  background: #ede6d6;
+  color: #a69783;
+  border-color: #dfd4be;
+}
+.heat-learning {
+  background: #fff9e6;
+  color: #6b4e16;
+  border-color: #ebd084;
+}
+.heat-weak {
+  background: #fff0ee;
+  color: #b42b1c;
+  border-color: #f3a69b;
+}
+.heat-certified {
+  background: #eaf7ee;
+  color: #1f613d;
+  border-color: #82cca0;
+}
