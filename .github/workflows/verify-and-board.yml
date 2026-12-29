@@ -1,0 +1,138 @@
+name: 🐾 課程品質驗收＆雙帳號即時進度看板
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, closed]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  verify:
+    name: 自動品質驗收（語法・拼讀純度・圖音資產）
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run automated lesson verification
+        id: check
+        run: |
+          python3 scripts/verify_lessons.py --markdown > verify_report.md
+          cat verify_report.md
+
+      - name: Comment verification report on PR
+        if: github.event_name == 'pull_request' && github.event.action != 'closed' && always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- neko-verify-report -->';
+            const report = fs.existsSync('verify_report.md')
+              ? fs.readFileSync('verify_report.md', 'utf8')
+              : '❌ 檢核腳本執行失敗，請查看 Actions 日誌。';
+            const body = `${marker}\n${report}\n\n> 自動檢查時間：\`${new Date().toISOString()}\``;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body
+              });
+            }
+
+  sync-board:
+    name: 更新雙帳號即時進度看板 Issue
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 10
+
+      - name: Update Live Progress Board Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const { owner, repo } = context.repo;
+
+            // Count lesson files on main
+            const lessonDir = path.join(process.cwd(), 'data', 'lessons');
+            const lessonFiles = fs.existsSync(lessonDir)
+              ? fs.readdirSync(lessonDir).filter(f => /^L\d+\.js$/.test(f)).sort()
+              : [];
+
+            // Fetch open PRs
+            const { data: openPRs } = await github.rest.pulls.list({
+              owner, repo, state: 'open', per_page: 20
+            });
+
+            // Fetch recent commits on main
+            const { data: commits } = await github.rest.repos.listCommits({
+              owner, repo, sha: 'main', per_page: 5
+            });
+
+            const prLines = openPRs.length
+              ? openPRs.map(p => `- ${p.draft ? '🚧 [Draft]' : '🔍 [待審核]'} **#${p.number}** ${p.title}（分支 \`${p.head.ref}\`，更新於 \`${p.updated_at.slice(0,16).replace('T',' ')} UTC\`）— ${p.html_url}`).join('\n')
+              : '- （目前沒有施工中的 PR，雙帳號皆可從 `COLLAB.md` 認領新課！）';
+
+            const commitLines = commits
+              .map(c => `- \`${c.sha.slice(0,7)}\` ${c.commit.message.split('\n')[0]}（${c.commit.author.date.slice(0,10)}）`)
+              .join('\n');
+
+            const boardTitle = '📌 雙帳號即時進度看板（Auto-Updated）';
+            const boardBody = [
+              '<!-- neko-progress-board -->',
+              '# 🐾 貓咪老師的日文小屋｜雙帳號即時進度看板',
+              '',
+              `> 🌐 線上課程網址：https://${owner}.github.io/${repo}/`,
+              `> 📋 詳細交接表與課次認領：請見 [\`COLLAB.md\`](https://github.com/${owner}/${repo}/blob/main/COLLAB.md)`,
+              `> 🕒 最後自動更新：\`${new Date().toISOString().slice(0,16).replace('T',' ')} UTC\``,
+              '',
+              `## ✅ 主線（main）已上線課次：共 **${lessonFiles.length}** 課`,
+              lessonFiles.length ? lessonFiles.map(f => `\`${f.replace('.js','')}\``).join(' · ') : '（尚未合併模組化課次）',
+              '',
+              '## 🚧 目前進行中／待審核 PR（另一帳號動態一目了然）',
+              prLines,
+              '',
+              '## 🕒 最近 5 筆主線更新',
+              commitLines
+            ].join('\n');
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner, repo, state: 'open', per_page: 30
+            });
+            const board = issues.find(i => !i.pull_request && i.body && i.body.includes('<!-- neko-progress-board -->'));
+            if (board) {
+              await github.rest.issues.update({ owner, repo, issue_number: board.number, title: boardTitle, body: boardBody });
+            } else {
+              await github.rest.issues.create({ owner, repo, title: boardTitle, body: boardBody });
+            }
