@@ -253,21 +253,21 @@
                 <span>完全免解鎖直接看</span>
               </div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#2e241b]">
-                黑木太太風・家庭日常對話 × 日本親子旅行溝通大全（42 句）
+                輕鬆開口常用句：日常聊天 × 日本旅行（42 句）
               </h2>
               <p class="text-xs text-[#6e5c49]">
-                還沒學完 50 音也能立刻開口！收錄居家餐桌吐槽、帶娃出門，加上日本點餐、買東西、問廁所＆「📱 給店員看大字卡」。
+                還沒學 50 音也沒關係！精選吃飯、聊天神反應、餐廳點餐、超商購物＆找廁所常用句，點一下直接聽馬上用。
               </p>
             </div>
           </div>
           <div class="flex flex-wrap gap-2 w-full md:w-auto shrink-0">
             <button onclick="window.NekoApp.openExtras('daily')"
               class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-[#c44d34] text-white text-xs font-extrabold shadow hover:bg-[#ad3f27] transition">
-              🏡 居家日常（18 句）
+              🏡 日常輕鬆講（18 句）
             </button>
             <button onclick="window.NekoApp.openExtras('travel')"
               class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold shadow hover:bg-emerald-800 transition">
-              ✈️ 日本旅行（24 句）
+              ✈️ 日本旅行必用（24 句）
             </button>
           </div>
         </section>
