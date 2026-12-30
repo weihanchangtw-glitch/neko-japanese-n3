@@ -243,3 +243,23 @@ body {
   color: #1f613d;
   border-color: #82cca0;
 }
+
+/* Extra Episode: Zero-Kana Daily & Travel helpers */
+.extras-search:focus {
+  outline: none;
+  border-color: #c44d34;
+  box-shadow: 0 0 0 3px rgba(196, 77, 52, 0.14);
+}
+
+.show-card-jp {
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+

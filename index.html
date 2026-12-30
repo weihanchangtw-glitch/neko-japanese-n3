@@ -33,6 +33,9 @@
           <button id="nav-home" onclick="window.NekoApp.openHome()" class="text-xs font-extrabold px-3 py-1.5 rounded-xl border border-[#decba8] transition">
             🗺️ 地圖
           </button>
+          <button id="nav-extras" onclick="window.NekoApp.openExtras()" class="text-xs font-extrabold px-3 py-1.5 rounded-xl border border-[#decba8] transition">
+            🎬 番外篇
+          </button>
           <button id="nav-dojo" onclick="window.NekoApp.openDojo()" class="text-xs font-extrabold px-3 py-1.5 rounded-xl border border-[#decba8] transition">
             🥋 道場
           </button>
@@ -94,6 +97,14 @@
     </div>
   </div>
 
+  <!-- Travel & Daily Giant Show-Card Modal -->
+  <div id="travel-show-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) window.NekoExtras.closeShowCard()">
+    <div class="ghibli-card rounded-3xl max-w-lg w-full p-5 sm:p-6 relative ghibli-shadow">
+      <button onclick="window.NekoExtras.closeShowCard()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#f6eedc] font-extrabold text-sm hover:bg-amber-200">✕</button>
+      <div id="travel-show-body"></div>
+    </div>
+  </div>
+
   <!-- Floating Toast -->
   <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-[#2e241b] text-amber-100 text-xs sm:text-sm font-extrabold shadow-xl border border-amber-400/40 max-w-[92vw] text-center"></div>
 
@@ -101,6 +112,7 @@
   <script src="data/kana-strokes.js"></script>
   <script src="data/kana-master.js"></script>
   <script src="data/stages.js"></script>
+  <script src="data/extras.js"></script>
 
   <!-- Independent Lesson Data Files (L01–L13) — Add L14.js+ here without conflict! -->
   <script src="data/lessons/L01.js"></script>
@@ -122,6 +134,7 @@
   <script src="js/audio.js"></script>
   <script src="js/strokes.js"></script>
   <script src="js/dojo.js"></script>
+  <script src="js/extras.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

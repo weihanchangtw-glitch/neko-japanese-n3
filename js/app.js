@@ -164,7 +164,7 @@
     }
 
     // Highlight active top nav button
-    ["home", "dojo"].forEach(v => {
+    ["home", "extras", "dojo"].forEach(v => {
       const btn = document.getElementById(`nav-${v}`);
       if (!btn) return;
       if (currentView === v) {
@@ -241,6 +241,36 @@
             </div>
           </div>
         </div>
+
+        <!-- Zero-Kana Extra Episode Spotlight (Always Unlocked!) -->
+        <section class="ghibli-paper rounded-3xl p-4 sm:p-5 ghibli-shadow flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <img src="assets/extras/travel_transit.jpg" alt="貓咪旅行番外篇" class="w-28 rounded-2xl object-cover border-2 border-[#decba8] shrink-0" style="height:5rem;" />
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-[#2e241b]">
+                <span>🎬 免五十音番外篇</span>
+                <span>・</span>
+                <span>完全免解鎖直接看</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2e241b]">
+                黑木太太風・家庭日常對話 × 日本親子旅行溝通大全（42 句）
+              </h2>
+              <p class="text-xs text-[#6e5c49]">
+                還沒學完 50 音也能立刻開口！收錄居家餐桌吐槽、帶娃出門，加上日本點餐、買東西、問廁所＆「📱 給店員看大字卡」。
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 w-full md:w-auto shrink-0">
+            <button onclick="window.NekoApp.openExtras('daily')"
+              class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-[#c44d34] text-white text-xs font-extrabold shadow hover:bg-[#ad3f27] transition">
+              🏡 居家日常（18 句）
+            </button>
+            <button onclick="window.NekoApp.openExtras('travel')"
+              class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold shadow hover:bg-emerald-800 transition">
+              ✈️ 日本旅行（24 句）
+            </button>
+          </div>
+        </section>
 
         <!-- Stage 0 Hiragana L01-L13 Grid -->
         <section>
@@ -1400,6 +1430,7 @@
     const main = document.getElementById("main-stage");
     if (currentView === "home") renderHome();
     else if (currentView === "dojo") window.NekoDojo.render(main);
+    else if (currentView === "extras" && window.NekoExtras) window.NekoExtras.render(main);
     else renderLesson();
   }
 
@@ -1409,12 +1440,23 @@
       render();
     },
     openHome() {
+      if (window.NekoExtras) window.NekoExtras.stopSkitAutoplay();
       window.NekoAudio.stopAll();
       currentView = "home";
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     },
+    openExtras(section) {
+      window.NekoAudio.stopAll();
+      currentView = "extras";
+      if (section && window.NekoExtras) {
+        window.NekoExtras.setSection(section);
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
     openDojo() {
+      if (window.NekoExtras) window.NekoExtras.stopSkitAutoplay();
       window.NekoAudio.stopAll();
       currentView = "dojo";
       render();
