@@ -1,5 +1,5 @@
 /**
- * 🎬 番外篇：免五十音・輕鬆開口常用句（黑木太太風日常 ＋ 日本旅行必用）
+ * 🎬 番外篇：免五十音・輕鬆開口常用句（生活自然口語 ＋ 日本旅行必用）
  * 設計原則：不複雜、不需角色分工、句句簡短自然，點一下就能馬上用！
  */
 window.NEKO_EXTRAS = {
@@ -13,7 +13,7 @@ window.NEKO_EXTRAS = {
   ],
 
   episodes: [
-    // ==================== 日常輕鬆講（黑木太太風） ====================
+    // ==================== 日常輕鬆講（生活自然口語） ====================
     {
       id: "ep1",
       section: "daily",
@@ -38,7 +38,7 @@ window.NEKO_EXTRAS = {
         },
         {
           id: "d_dinner_2",
-          tag: "黑木太太風",
+          tag: "道地口語",
           zh: "超好吃！好好吃喔！",
           jp: "めっちゃ おいしい！",
           romaji: "Meccha oishii!",
@@ -87,7 +87,7 @@ window.NEKO_EXTRAS = {
       id: "ep2",
       section: "daily",
       badge: "日常 ②｜自然反應",
-      title: "黑木太太風・聊天神反應",
+      title: "超自然・聊天神反應",
       subtitle: "日本人聊天天天掛在嘴邊的 6 句超自然口語！",
       img: "assets/extras/home_couple.jpg",
       particles: "sun",
