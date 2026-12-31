@@ -37,7 +37,12 @@ git log origin/main -n 5 --oneline
 1. **Track A 純已學假名鐵律**：每課 `decodableWords` 中的所有日文單字，**100% 只能使用截至該課（含之前）已學過的假名**！
 2. **Track B 純聽說劇場**：每課配 **3 張吉卜力水彩分鏡圖**（風格與貓咪老師角色請參考 `assets/common/avatar.jpg`，壓縮為 `960x540` JPEG quality 82，約 100–160 KB）。
 3. **三段式脫拐**：測驗與拼讀預設不顯示羅馬拼音。
-4. **送出 PR 前必跑自動驗收腳本**：
+4. **離線 CSS 同步（重要！）**：本專案採全離線 `css/utilities.css`（不連外部 Tailwind CDN）。只要新增或修改任何 HTML／JS 內的 Tailwind utility class，**務必執行**：
+   ```bash
+   python3 scripts/build_utilities_css.py
+   ```
+   即可一鍵補齊所有新用到的樣式（CI 也會自動攔截漏掉的 class）。
+5. **送出 PR 前必跑自動驗收腳本**：
    ```bash
    python3 scripts/verify_lessons.py --markdown
    ```
